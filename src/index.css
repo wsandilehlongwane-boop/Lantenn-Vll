@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Brand Palette from Lantenn Stage 1 Brief */
+  --color-lantenn-white: #FFFFFF;
+  --color-lantenn-mist: #E1DEE6;
+  --color-lantenn-navy: #142B6F;
+  --color-lantenn-navy-dark: #0C1A4B;
+  --color-lantenn-yellow: #F5C928;
+  --color-lantenn-yellow-banner: #FFC300;
+  --color-lantenn-yellow-hover: #E5B91C;
+
+  /* Workday-Inspired Neutral & Focus Surface Tokens */
+  --color-canvas-page: #F5F6F8;
+  --color-surface-card: #FFFFFF;
+  --color-border-hairline: #DCE1E8;
+  --color-border-subtle: #E8ECF2;
+  --color-rail-active: #C8E0FF;
+  --color-rail-hover: #F1F5FA;
+  --color-subnav-active: #EEF5FF;
+  --color-tag-blue-bg: #DDF0FF;
+  --color-tag-blue-text: #142B6F;
+
+  /* Text Hierarchy */
+  --color-ink-primary: #1D2533;
+  --color-ink-heading: #333F4F;
+  --color-ink-secondary: #5B6777;
+  --color-ink-muted: #7C8798;
+
+  /* Semantic Status (Strictly for Data & Badges) */
+  --color-status-success: #16A34A;
+  --color-status-warning: #D97706;
+  --color-status-danger: #D92D20;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "zero" 0;
+    background-color: var(--color-canvas-page);
+    color: var(--color-ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #142B6F;
+  }
+}
+
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+.search-pill-shadow {
+  box-shadow: 0 8px 28px rgba(20, 43, 111, 0.14), 0 2px 6px rgba(20, 43, 111, 0.06);
+}
+
+.search-pill-shadow-sm {
+  box-shadow: 0 3px 12px rgba(20, 43, 111, 0.09), 0 1px 3px rgba(20, 43, 111, 0.05);
+}
+
+.flyout-shadow {
+  box-shadow: 0 12px 32px rgba(16, 29, 53, 0.14), 0 2px 8px rgba(16, 29, 53, 0.06);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 43, 111, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 43, 111, 0.28);
+}
+
+@keyframes onboardingViewIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes onboardingStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-onboarding-view {
+  animation: onboardingViewIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-onboarding-step {
+  animation: onboardingStepIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

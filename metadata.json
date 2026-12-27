@@ -1,0 +1,8 @@
+{
+  "name": "Lantenn",
+  "description": "Simple, mobile-friendly South African property management software for independent landlords.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
